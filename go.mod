@@ -1,6 +1,6 @@
 module github.com/reusserdesign/laravel-go-wayfinder
 
-go 1.27.4
+go 1.27
 
 require go.laravel.com v0.2.0
 
