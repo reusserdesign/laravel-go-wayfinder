@@ -69,14 +69,16 @@ export default defineConfig({
     plugins: [
         wayfinder({
             command: "laravel wayfinder:generate",
-            patterns: ["routes/**/*.go", "handlers/**/*.go"],
+            patterns: ["routes/**/*.go", "handlers/**/*.go", "bootstrap/**/*.go"],
         }),
         // ...
     ],
 });
 ```
 
-The plugin's `actions`, `routes`, `formVariants` and `path` options pass the command's options. In a deploy that builds the frontend without the Laravel CLI, run your built binary instead, as `command: "./app wayfinder:generate"`.
+The plugin's `actions`, `routes`, `formVariants` and `path` options pass the command's options. The Laravel CLI builds the application before it runs the command, so the files are regenerated a few seconds after you save a route.
+
+Exclude the generated directories from your formatter and linter, as `resources/js/actions`, `resources/js/routes` and `resources/js/wayfinder` in `.prettierignore` or oxfmt's `ignorePatterns`. In a deploy that builds the frontend without the Laravel CLI, run your built binary instead, as `command: "./app wayfinder:generate"`.
 
 ## Options
 
@@ -169,6 +171,8 @@ Only named functions and methods have actions. Function literals, view and Inert
 
 ### Named routes
 
+Only routes with a name are in `routes/`. Name a route with `.Name("profile.update")` to get `update` from `@/routes/profile`.
+
 ```ts
 import { show } from "@/routes/posts";
 
@@ -240,6 +244,8 @@ import { store, update } from "@/actions/app/handlers/posts";
 <form {...update.form(1)}>{/* action="/posts/1?_method=PUT" method="post" */}</form>
 <form {...update.form.patch(1)}>{/* action="/posts/1?_method=PATCH" method="post" */}</form>
 ```
+
+The framework's `SpoofMethods` middleware reads `_method` from the query string for `PUT`, `PATCH` and `DELETE`. It doesn't spoof `QUERY`, so the form variant of a `QUERY` route posts to it as `POST`.
 
 ### Inertia
 
