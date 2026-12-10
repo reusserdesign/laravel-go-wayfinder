@@ -17,7 +17,7 @@ It is a port of [`laravel/wayfinder`](https://github.com/laravel/wayfinder), wri
 go get github.com/reusserdesign/laravel-go-wayfinder
 ```
 
-It needs `go.laravel.com` v0.2.0 and Go 1.27, and nothing else.
+It needs `go.laravel.com` v0.3.0 and Go 1.27, and nothing else.
 
 ## Set up
 
